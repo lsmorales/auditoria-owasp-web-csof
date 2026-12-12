@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: juice-cli
+Version: 0.1.0
+Summary: CLI de auditoría ofensiva controlada sobre OWASP Juice Shop para laboratorio académico
+Author-email: Javier Díaz <jediaz.24@est.ucab.edu.ve>, Lilian Morales <lsmorales.23@est.ucab.edu.ve>, Fernando Gil <fjgil.21@est.ucab.edu.ve>, José Flores <jdflores.23@est.ucab.edu.ve>
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: requests>=2.31.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"

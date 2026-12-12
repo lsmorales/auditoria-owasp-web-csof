@@ -1,0 +1,21 @@
+{
+  "target": "http://127.0.0.1:3000",
+  "total_findings": 1,
+  "findings": [
+    {
+      "module_name": "misconfiguration",
+      "category": "A02:2025 - Security Misconfiguration",
+      "title": "Cabeceras HTTP de seguridad ausentes en la respuesta raíz",
+      "severity": "Medium",
+      "endpoint": "/",
+      "summary": "Se detectaron cabeceras recomendadas ausentes en la respuesta HTTP.",
+      "evidence": {
+        "status_code": 200,
+        "missing_headers": [
+          "Content-Security-Policy"
+        ]
+      },
+      "timestamp": "2026-12-12T18:44:51.949938+00:00"
+    }
+  ]
+}

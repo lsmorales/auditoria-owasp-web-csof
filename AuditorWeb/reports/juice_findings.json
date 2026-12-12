@@ -1,0 +1,47 @@
+{
+  "target": "http://127.0.0.1:3000",
+  "total_findings": 3,
+  "findings": [
+    {
+      "module_name": "access_control",
+      "category": "A01:2025 - Broken Access Control",
+      "title": "Respuesta 200 en ruta sensible sin sesión autenticada",
+      "severity": "High",
+      "endpoint": "/rest/admin/application-configuration",
+      "summary": "La ruta devolvió estado 200 sin credenciales previas en la sesión.",
+      "evidence": {
+        "status_code": 200
+      },
+      "timestamp": "2026-12-12T19:30:55.622510+00:00"
+    },
+    {
+      "module_name": "misconfiguration",
+      "category": "A02:2025 - Security Misconfiguration",
+      "title": "Cabeceras HTTP de seguridad ausentes en la respuesta raíz",
+      "severity": "Medium",
+      "endpoint": "/",
+      "summary": "Se detectaron cabeceras recomendadas ausentes en la respuesta HTTP.",
+      "evidence": {
+        "status_code": 200,
+        "missing_headers": [
+          "Content-Security-Policy"
+        ]
+      },
+      "timestamp": "2026-12-12T19:30:55.881402+00:00"
+    },
+    {
+      "module_name": "injection",
+      "category": "A05:2025 - Injection",
+      "title": "Error de inyección SQL por manejo anómalo de delimitador en búsqueda",
+      "severity": "Medium",
+      "endpoint": "/rest/products/search",
+      "summary": "Una entrada de prueba benigna con comilla simple provocó un error interno en el servidor o indicadores de error SQL en el endpoint de búsqueda.",
+      "evidence": {
+        "baseline_status": 200,
+        "probe_status": 200,
+        "error_response_empty_data": true
+      },
+      "timestamp": "2026-12-12T19:30:56.414895+00:00"
+    }
+  ]
+}

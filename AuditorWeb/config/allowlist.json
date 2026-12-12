@@ -1,0 +1,5 @@
+{
+    "allowed_hosts": ["127.0.0.1", "localhost"],
+    "allowed_cidrs": ["127.0.0.0/8"],
+    "allowed_domains": []
+}

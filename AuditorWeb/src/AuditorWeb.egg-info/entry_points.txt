@@ -1,0 +1,2 @@
+[console_scripts]
+juice-audit = src.main:main

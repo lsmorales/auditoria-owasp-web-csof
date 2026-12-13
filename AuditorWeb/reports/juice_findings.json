@@ -1,7 +1,67 @@
 {
   "target": "http://127.0.0.1:3000",
-  "total_findings": 3,
+  "total_findings": 7,
   "findings": [
+    {
+      "module_name": "reconocimiento",
+      "category": "Reconocimiento",
+      "title": "Reconocimiento del objetivo",
+      "severity": "Info",
+      "endpoint": "/",
+      "summary": "Se estableció una conexión de socket y se recolectaron las cabeceras HTTP.",
+      "evidence": {
+        "host": "127.0.0.1",
+        "port": 3000,
+        "socket_connected": true,
+        "status_code": 200,
+        "headers": {
+          "Content-Type": "text/html; charset=UTF-8"
+        }
+      },
+      "timestamp": "2026-12-13T04:12:53.375225+00:00"
+    },
+    {
+      "module_name": "escaneo",
+      "category": "Escaneo",
+      "title": "Directorio de descarga accesible",
+      "severity": "Low",
+      "endpoint": "/ftp/",
+      "summary": "El endpoint de descarga respondió con estado 200.",
+      "evidence": {
+        "method": "GET",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "timestamp": "2026-12-13T04:12:53.379699+00:00"
+    },
+    {
+      "module_name": "escaneo",
+      "category": "Escaneo",
+      "title": "Archivo security.txt accesible",
+      "severity": "Info",
+      "endpoint": "/.well-known/security.txt",
+      "summary": "El archivo security.txt respondió con estado 200.",
+      "evidence": {
+        "method": "GET",
+        "status_code": 200,
+        "content_type": "text/plain; charset=utf-8"
+      },
+      "timestamp": "2026-12-13T04:12:53.888782+00:00"
+    },
+    {
+      "module_name": "escaneo",
+      "category": "Escaneo",
+      "title": "Endpoint de autenticación responde",
+      "severity": "Info",
+      "endpoint": "/rest/user/login",
+      "summary": "La sonda POST controlada recibió una respuesta del endpoint de autenticación.",
+      "evidence": {
+        "method": "POST",
+        "status_code": 401,
+        "request_body": {}
+      },
+      "timestamp": "2026-12-13T04:12:54.146078+00:00"
+    },
     {
       "module_name": "access_control",
       "category": "A01:2025 - Broken Access Control",
@@ -12,7 +72,7 @@
       "evidence": {
         "status_code": 200
       },
-      "timestamp": "2026-12-12T19:30:55.622510+00:00"
+      "timestamp": "2026-12-13T04:12:54.673457+00:00"
     },
     {
       "module_name": "misconfiguration",
@@ -27,7 +87,7 @@
           "Content-Security-Policy"
         ]
       },
-      "timestamp": "2026-12-12T19:30:55.881402+00:00"
+      "timestamp": "2026-12-13T04:12:54.926085+00:00"
     },
     {
       "module_name": "injection",
@@ -35,13 +95,13 @@
       "title": "Error de inyección SQL por manejo anómalo de delimitador en búsqueda",
       "severity": "Medium",
       "endpoint": "/rest/products/search",
-      "summary": "Una entrada de prueba benigna con comilla simple provocó un error interno en el servidor o indicadores de error SQL en el endpoint de búsqueda.",
+      "summary": "La consulta base devolvió resultados válidos mientras que la sonda con delimitador simple retornó respuesta vacía o estado anómalo.",
       "evidence": {
         "baseline_status": 200,
         "probe_status": 200,
         "error_response_empty_data": true
       },
-      "timestamp": "2026-12-12T19:30:56.414895+00:00"
+      "timestamp": "2026-12-13T04:12:55.452920+00:00"
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "target": "http://127.0.0.1:3000",
+  "total_findings": 4,
+  "findings": [
+    {
+      "module_name": "reconocimiento",
+      "category": "Reconocimiento",
+      "title": "Reconocimiento del objetivo",
+      "severity": "Info",
+      "endpoint": "/",
+      "summary": "Se estableció una conexión de socket y se recolectaron las cabeceras HTTP.",
+      "evidence": {
+        "host": "127.0.0.1",
+        "port": 3000,
+        "socket_connected": true,
+        "status_code": 200,
+        "headers": {
+          "Content-Type": "text/html; charset=UTF-8"
+        }
+      },
+      "timestamp": "2026-12-13T04:10:42.146381+00:00"
+    },
+    {
+      "module_name": "escaneo",
+      "category": "Escaneo",
+      "title": "Directorio de descarga accesible",
+      "severity": "Low",
+      "endpoint": "/ftp/",
+      "summary": "El endpoint de descarga respondió con estado 200.",
+      "evidence": {
+        "method": "GET",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "timestamp": "2026-12-13T04:10:42.149984+00:00"
+    },
+    {
+      "module_name": "escaneo",
+      "category": "Escaneo",
+      "title": "Archivo security.txt accesible",
+      "severity": "Info",
+      "endpoint": "/.well-known/security.txt",
+      "summary": "El archivo security.txt respondió con estado 200.",
+      "evidence": {
+        "method": "GET",
+        "status_code": 200,
+        "content_type": "text/plain; charset=utf-8"
+      },
+      "timestamp": "2026-12-13T04:10:42.659308+00:00"
+    },
+    {
+      "module_name": "escaneo",
+      "category": "Escaneo",
+      "title": "Endpoint de autenticación responde",
+      "severity": "Info",
+      "endpoint": "/rest/user/login",
+      "summary": "La sonda POST controlada recibió una respuesta del endpoint de autenticación.",
+      "evidence": {
+        "method": "POST",
+        "status_code": 401,
+        "request_body": {}
+      },
+      "timestamp": "2026-12-13T04:10:42.915556+00:00"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "target": "http://127.0.0.1:3000",
+  "total_findings": 1,
+  "findings": [
+    {
+      "module_name": "reconocimiento",
+      "category": "Reconocimiento",
+      "title": "Reconocimiento del objetivo",
+      "severity": "Info",
+      "endpoint": "/",
+      "summary": "Se estableció una conexión de socket y se recolectaron las cabeceras HTTP.",
+      "evidence": {
+        "host": "127.0.0.1",
+        "port": 3000,
+        "socket_connected": true,
+        "status_code": 200,
+        "headers": {
+          "Content-Type": "text/html; charset=UTF-8"
+        }
+      },
+      "timestamp": "2026-12-13T04:19:17.534656+00:00"
+    }
+  ]
+}

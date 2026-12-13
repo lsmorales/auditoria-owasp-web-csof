@@ -28,3 +28,10 @@ class ControlledHttpClient:
         response = self._session.get(url, timeout=self.timeout, **kwargs)
         self._last_request_at = time.monotonic()
         return response
+
+    def post(self, path: str, **kwargs: Any) -> requests.Response:
+        self._throttle()
+        url = urljoin(f"{self.base_url}/", path.lstrip("/"))
+        response = self._session.post(url, timeout=self.timeout, **kwargs)
+        self._last_request_at = time.monotonic()
+        return response

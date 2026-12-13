@@ -29,6 +29,10 @@ Las vulnerabilidades que es capaz de detectar son:
     URL="http:""//127.0.0.1:3000"
     python -m src.main --target "$URL" --config config/allowlist.json --output reports/juice_findings.json --accept-ethics
 ```
+- Para ejecutar únicamente los módulos de reconocimiento y escaneo:
+```bash
+    python -m src.main --target "$URL" --config config/allowlist.json --modules reconocimiento escaneo --output reports/jose_flores_findings.json --accept-ethics
+```
 - Para ver el reporte generado
 ```bash
     cat reports/juice_findings.json

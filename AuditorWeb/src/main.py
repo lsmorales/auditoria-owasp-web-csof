@@ -9,8 +9,10 @@ from src.core.client import ControlledHttpClient
 from src.ethics.guard import ScopePolicy, ScopeViolationError, confirm_ethics_banner, enforce_scope
 from src.modules.access_control import AccessControlModule
 from src.modules.base import BaseAuditModule
+from src.modules.escaneo import EscaneoModule
 from src.modules.injection import InjectionModule
 from src.modules.misconfiguration import MisconfigurationModule
+from src.modules.reconocimiento import ReconocimientoModule
 from src.reporting.generator import write_json_report
 
 def load_policy(config_path: Path) -> ScopePolicy:
@@ -23,6 +25,8 @@ def load_policy(config_path: Path) -> ScopePolicy:
 
 def build_registry() -> dict[str, BaseAuditModule]:
     modules: list[BaseAuditModule] = [
+        ReconocimientoModule(),
+        EscaneoModule(),
         AccessControlModule(),
         MisconfigurationModule(),
         InjectionModule(),
@@ -41,7 +45,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--modules",
         nargs="+",
-        default=["access_control", "misconfiguration", "injection"],
+        default=[
+            "reconocimiento",
+            "escaneo",
+            "access_control",
+            "misconfiguration",
+            "injection",
+        ],
         help="Módulos a ejecutar",
     )
     parser.add_argument(

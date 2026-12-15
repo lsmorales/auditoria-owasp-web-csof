@@ -14,16 +14,29 @@ Las vulnerabilidades que es capaz de detectar son:
 ```bash
     sudo systemctl start docker
 ```
-2. Descargar imagen oficial de OWASP Juice Shop (El entorno de pruebas)
+2. Descargar imagen oficial de OWASP Juice Shop v17.1.1 (El entorno de pruebas)
 ```bash
-  sudo docker pull bkimminich/juice-shop
+  sudo docker pull bkimminich/juice-shop:v17.1.1
 ```
-3. Iniciar contenedor en puerto 3000
+3. Iniciar contenedor en puerto 3000 (restringido a loopback `127.0.0.1`)
 ```bash
-    sudo docker run -d --rm --name juice-shop -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+    sudo docker run -d --name entorno-owasp-test -p 127.0.0.1:3000:3000 bkimminich/juice-shop:v17.1.1
 ```
 4. Entra a http://127.0.0.1:3000 (o http://localhost:3000) para verificar que el contenedor esta montado.
-## Despliegue
+
+## Ejecución oficial con Gatekeeper (Python 3.12 estándar, cero dependencias externas)
+
+- Auditoría completa (genera `.json` y `.md` tras validar perímetro loopback y confirmar `ACEPTO` en consola):
+```bash
+    python3 auditor_owasp.py -t http://127.0.0.1:3000 -m all -o ./evidencias/reporte_auditoria
+```
+- Ejecutar pruebas unitarias nativas (`unittest`):
+```bash
+    python3 -m unittest discover tests -v
+```
+- Guía de evidencias para Kali Linux: ver `EVIDENCIAS_FERNANDO.md`.
+
+## Despliegue (interfaz modular `src.main`)
 - Generar reporte
 ```bash
     URL="http:""//127.0.0.1:3000"

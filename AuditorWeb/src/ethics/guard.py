@@ -4,15 +4,9 @@ import ipaddress
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
-ETHICS_BANNER = """
-======================================================================================
-AVISO ÉTICO Y DE AUTORIZACIÓN - AUDITORÍA EN ENTORNO CONTROLADO
-Esta herramienta está destinada exclusivamente a fines académicos y
-defensivos autorizados sobre entornos locales de prueba (p. ej.,
-OWASP Juice Shop). Su uso fuera de objetivos permitidos o sin
-autorización explícita está restringido.
-======================================================================================
-"""
+from src.core.gatekeeper import BANNER_ETICO
+
+ETHICS_BANNER = BANNER_ETICO
 
 @dataclass(frozen = True)
 class ScopePolicy:

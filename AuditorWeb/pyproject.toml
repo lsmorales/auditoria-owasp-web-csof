@@ -14,9 +14,7 @@ authors = [
 description = "CLI de auditoría ofensiva controlada sobre OWASP Juice Shop para laboratorio académico"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "requests >= 2.31.0",
-]
+dependencies = []
 
 [projects.urls]
 repository = "https://github.com/lsmorales/auditoria-owasp-web-csof"

@@ -1,27 +1,38 @@
 from pathlib import Path
-import pytest
+import tempfile
+import unittest
+from unittest.mock import patch
 
-from src.ethics.guard import ScopePolicy, ScopeViolationError, confirm_ethics_banner, enforce_scope
+from src.ethics.guard import ScopePolicy, ScopeViolationError, enforce_scope
 from src.main import main
 
-def test_allowlist_permite_localhost_y_bloquea_externo():
-    policy = ScopePolicy(
-        allowed_hosts=("127.0.0.1", "localhost"),
-        allowed_cidrs=("127.0.0.0/8",),
-        allowed_domains=()
-    )
-    assert enforce_scope("http://127.0.0.1:3000", policy) == "http://127.0.0.1:3000"
 
-    with pytest.raises(ScopeViolationError):
-        enforce_scope("http://192.0.2.10:3000", policy)
+class TestEthicsGuard(unittest.TestCase):
+    def test_allowlist_permite_localhost_y_bloquea_externo(self) -> None:
+        policy = ScopePolicy(
+            allowed_hosts=("127.0.0.1", "localhost"),
+            allowed_cidrs=("127.0.0.0/8",),
+            allowed_domains=(),
+        )
+        self.assertEqual(
+            enforce_scope("http://127.0.0.1:3000", policy),
+            "http://127.0.0.1:3000",
+        )
 
-def test_banner_rechazado_cancela_cli(monkeypatch, tmp_path: Path):
-    monkeypatch.setattr("builtins.input", lambda _:"n")
-    out_file = tmp_path / "report.json"
+        with self.assertRaises(ScopeViolationError):
+            enforce_scope("http://192.0.2.10:3000", policy)
 
-    exit_code = main([
-        "--target", "http://127.0.0.1:3000",
-        "--output", str(out_file),
-    ])
-    assert exit_code == 1
-    assert not out_file.exists()
+    def test_banner_rechazado_cancela_cli(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            out_file = Path(tmp_dir) / "report.json"
+            with patch("builtins.input", return_value="n"):
+                exit_code = main([
+                    "--target", "http://127.0.0.1:3000",
+                    "--output", str(out_file),
+                ])
+            self.assertEqual(exit_code, 1)
+            self.assertFalse(out_file.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

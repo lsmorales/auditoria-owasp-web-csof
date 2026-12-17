@@ -25,6 +25,7 @@ from core.gatekeeper import (
     validar_perimetro,
 )
 from src.core.models import Finding
+from src.reporting.generator import generar_reportes
 from src.modules.access_control import AccessControlModule
 from src.modules.base import BaseAuditModule
 from src.modules.injection import InjectionModule
@@ -216,14 +217,14 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
 
-    fecha_iso = datetime.now(timezone.utc).isoformat()
-    ruta_json, ruta_md = _resolver_rutas_salida(args.output)
-    _escribir_reporte_json(ruta_json, objetivo, args.module, fecha_iso, hallazgos)
-    _escribir_reporte_markdown(ruta_md, objetivo, args.module, fecha_iso, hallazgos)
+    ruta_json, ruta_md, ruta_inv = generar_reportes(
+        objetivo, hallazgos, args.output, args.module
+    )
 
     print(f"[+] Auditoría finalizada. Hallazgos registrados: {len(hallazgos)}")
     print(f"[+] Reporte JSON: {ruta_json}")
     print(f"[+] Reporte Markdown: {ruta_md}")
+    print(f"[+] Inventario de integridad (SHA-256): {ruta_inv}")
     return 0
 
 
